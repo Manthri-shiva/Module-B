@@ -62,10 +62,11 @@ The total workload is divided into 4 logical modules. Each contributor must sele
 
 Every time a new AI session starts (or a new member joins), the AI **MUST** follow these steps:
 
-1.  **Read this README**: Understand the project structure and module breakdown.
-2.  **Identify Contributor**: Ask for the contributor's **name**.
-3.  **Identify Module**: Ask which of the **4 modules** (A, B, C, or D) they are working on.
-4.  **Create/Sync Log**: Check for an existing `name.md` file (e.g., `sanjay.md`). Create it if it doesn't exist, and update it with the current progress.
+1.  **Read this README**: Understand the project scope and module breakdown.
+2.  **Ask for Contributor Name**: Identity the developer.
+3.  **Ask for Module Selection**: Confirm which of the **4 modules** (A, B, C, or D) will be focus of the session.
+4.  **Read the ARCHITECTURE.md**: Familiarize itself with the "Developer Contract" and integration standards.
+5.  **Create/Sync Log**: Create the `name.md` file (e.g., `sanjay.md`) and initialize it with the module's target tasks.
 
 ---
 
