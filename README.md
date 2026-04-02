@@ -39,6 +39,46 @@ To ensure a reliable and focused experience, the project adheres to the followin
 
 ---
 
+## 🛠️ Module Breakdown (4-Part Division)
+
+The total workload is divided into 4 logical modules. Each contributor must select one to maintain focus:
+
+1.  **Module A: Identity & Access Control**  
+    - **Backend**: Auth Controllers, JWT, User Models, Role Middleware.
+    - **Frontend**: Login/Register Screens, Profile Management, Role-Based Visibility.
+2.  **Module B: Task Orchestration**  
+    - **Backend**: Task MongoDB Schemas, Assignment Logic, Assignment Routes.
+    - **Frontend**: Task List Screens, Task Detail Views, Date/Time Picker integrations.
+3.  **Module C: Proof & Delivery System**  
+    - **Backend**: AWS S3 Service, Submission Schema, Review Controller.
+    - **Frontend**: Image Upload (Before/After), Review Cards, Submission Status Badges.
+4.  **Module D: Analytics & Administrative Hub**  
+    - **Backend**: Stats Calculation, Leaderboard Aggregation, System-Wide Reports.
+    - **Frontend**: Admin Dashboards, Data Visualization, User Management Tables.
+
+---
+
+## 🤖 AI Session Onboarding (MANDATORY)
+
+Every time a new AI session starts (or a new member joins), the AI **MUST** follow these steps:
+
+1.  **Read this README**: Understand the project structure and module breakdown.
+2.  **Identify Contributor**: Ask for the contributor's **name**.
+3.  **Identify Module**: Ask which of the **4 modules** (A, B, C, or D) they are working on.
+4.  **Create/Sync Log**: Check for an existing `name.md` file (e.g., `sanjay.md`). Create it if it doesn't exist, and update it with the current progress.
+
+---
+
+## 👥 Contributor Workflow
+
+To ensure seamless collaboration and progress tracking, the following rule applies to all team members:
+
+- **📄 Individual Change Logs**: Every contributor has a dedicated document (named after them, e.g., `sanjay.md`) to track their specific modifications, architectural decisions, and tasks.
+- **🤖 AI-Maintained**: These logs are primarily maintained and updated by the AI assistant during each session.
+- **🛠️ Knowledge Continuity**: This system ensures that even if AI tool access is interrupted, every member has a clear, human-readable record of their work to continue using other development tools.
+
+---
+
 ### ⚙️ Backend (Node.js/Express) - `/server`
 The server-side logic is located in the `server/` directory, organized for security and scalability:
 
