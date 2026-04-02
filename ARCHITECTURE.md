@@ -62,9 +62,12 @@ All controllers must wrap their responses in the following JSON structure to mai
 ---
 
 ## 🚜 Merging Rules
-1. **Branching**: Always work on a descriptive feature branch (e.g., `feature/auth-module`).
-2. **Commit Messages**: Use clear, imperative messages (e.g., `feat: implement login controller`).
-3. **Pre-Merge Check**: Ensure no hardcoded API keys or environment-specific values are committed.
+To support contributors who may not be familiar with Git/GitHub, the AI **MUST** handle all technical version control steps.
+
+1. **AI Automated Branching**: The AI must create a descriptive feature branch (e.g., `feature/auth-module`) before starting work.
+2. **AI Automated Commits**: The AI must stage and commit changes with clear, imperative messages (e.g., `feat: implement login controller`).
+3. **AI Automated Pull Requests**: Upon completion, the AI must push the branch and open a **Pull Request (PR)** on GitHub for the maintainer (Sanjay) to review and merge.
+4. **Pre-Merge Check**: The AI must ensure no hardcoded API keys or environment-specific values are committed.
 
 ---
 *Failure to follow these standards will result in broken builds and merge conflicts.*

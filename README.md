@@ -66,7 +66,8 @@ Every time a new AI session starts (or a new member joins), the AI **MUST** foll
 2.  **Ask for Contributor Name**: Identity the developer.
 3.  **Ask for Module Selection**: Confirm which of the **4 modules** (A, B, C, or D) will be focus of the session.
 4.  **Read the ARCHITECTURE.md**: Familiarize itself with the "Developer Contract" and integration standards.
-5.  **Create/Sync Log**: Create the `name.md` file (e.g., `sanjay.md`) and initialize it with the module's target tasks.
+5.  **AI Git Automation**: The AI **must** manage all Git operations (Branching, Committing, and Pull Requests) as part of the session workflow.
+6.  **Create/Sync Log**: Create the `name.md` file (e.g., `sanjay.md`) and initialize it with the module's target tasks.
 
 ---
 
