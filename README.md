@@ -29,6 +29,16 @@ All mobile application files are stored in the `lib/` directory, following a fea
 
 ---
 
+## ⚖️ Core Principles & Constraints
+
+To ensure a reliable and focused experience, the project adheres to the following:
+
+- **🚫 No AI APIs**: This system operates strictly on traditional logic and database management. No external AI or LLM-related APIs are used.
+- **📶 Offline-First Support**: The application is designed to function in offline mode, allowing users to view and interact with tasks without a constant internet connection.
+- **📱💻 Cross-Platform Compatibility**: Built with Flutter, this project is fully compatible with both **Mobile** (Android/iOS) and **Desktop** (Windows/macOS/Linux) environments.
+
+---
+
 ### ⚙️ Backend (Node.js/Express) - `/server`
 The server-side logic is located in the `server/` directory, organized for security and scalability:
 
@@ -46,10 +56,11 @@ The server-side logic is located in the `server/` directory, organized for secur
 
 | Component | Technology |
 | :--- | :--- |
-| **Frontend** | Flutter (Dart), Riverpod |
+| **Frontend** | Flutter (Mobile & Desktop Support) |
 | **Backend** | Node.js, Express |
 | **Database** | MongoDB (NoSQL) |
-| **Storage** | AWS S3 |
+| **Local Storage** | SQLite / Hive (for Offline Mode) |
+| **Storage** | AWS S3 (for Syncing) |
 | **Authentication** | JWT (JSON Web Tokens) |
 
 ---
