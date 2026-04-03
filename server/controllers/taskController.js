@@ -4,18 +4,42 @@ const Task = require('../models/Task');
 const createTask = async (req, res) => {
   try {
     const { title, description, assignedTo, dueDate, priority } = req.body;
-    const createdBy = req.user.id; // Assuming auth middleware sets req.user
+
+    // Validation
+    if (!title || !title.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Title is required'
+      });
+    }
+
+    if (!assignedTo) {
+      return res.status(400).json({
+        success: false,
+        message: 'Assigned user is required'
+      });
+    }
+
+    if (!dueDate) {
+      return res.status(400).json({
+        success: false,
+        message: 'Due date is required'
+      });
+    }
+
+    const createdBy = req.user.id; // Set by auth middleware
 
     const task = new Task({
-      title,
-      description,
+      title: title.trim(),
+      description: description?.trim() || '',
       assignedTo,
       createdBy,
-      dueDate,
-      priority
+      dueDate: new Date(dueDate),
+      priority: priority || 'medium'
     });
 
     await task.save();
+    await task.populate('assignedTo createdBy', 'name email');
 
     res.status(201).json({
       success: true,
@@ -23,9 +47,10 @@ const createTask = async (req, res) => {
       message: 'Task created successfully'
     });
   } catch (error) {
+    console.error('Error creating task:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create task'
+      message: error.message || 'Failed to create task'
     });
   }
 };
@@ -34,7 +59,21 @@ const createTask = async (req, res) => {
 const getUserTasks = async (req, res) => {
   try {
     const userId = req.user.id;
-    const tasks = await Task.find({ assignedTo: userId }).populate('assignedTo createdBy', 'name email');
+    const { status, priority, sortBy } = req.query;
+
+    // Build filter
+    const filter = { assignedTo: userId };
+    if (status && status !== 'all') filter.status = status;
+    if (priority && priority !== 'all') filter.priority = priority;
+
+    // Build sort
+    let sort = { createdAt: -1 };
+    if (sortBy === 'dueDate') sort = { dueDate: 1 };
+    if (sortBy === 'priority') sort = { priority: -1 };
+
+    const tasks = await Task.find(filter)
+      .populate('assignedTo createdBy', 'name email')
+      .sort(sort);
 
     res.json({
       success: true,
@@ -42,9 +81,10 @@ const getUserTasks = async (req, res) => {
       message: 'Tasks retrieved successfully'
     });
   } catch (error) {
+    console.error('Error retrieving user tasks:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to retrieve tasks'
+      message: error.message || 'Failed to retrieve tasks'
     });
   }
 };
@@ -52,7 +92,21 @@ const getUserTasks = async (req, res) => {
 // Get all tasks (for admin)
 const getAllTasks = async (req, res) => {
   try {
-    const tasks = await Task.find().populate('assignedTo createdBy', 'name email');
+    const { status, priority, sortBy } = req.query;
+
+    // Build filter
+    const filter = {};
+    if (status && status !== 'all') filter.status = status;
+    if (priority && priority !== 'all') filter.priority = priority;
+
+    // Build sort
+    let sort = { createdAt: -1 };
+    if (sortBy === 'dueDate') sort = { dueDate: 1 };
+    if (sortBy === 'priority') sort = { priority: -1 };
+
+    const tasks = await Task.find(filter)
+      .populate('assignedTo createdBy', 'name email')
+      .sort(sort);
 
     res.json({
       success: true,
@@ -60,9 +114,10 @@ const getAllTasks = async (req, res) => {
       message: 'All tasks retrieved successfully'
     });
   } catch (error) {
+    console.error('Error retrieving all tasks:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to retrieve tasks'
+      message: error.message || 'Failed to retrieve tasks'
     });
   }
 };
@@ -73,7 +128,23 @@ const updateTask = async (req, res) => {
     const { id } = req.params;
     const updates = req.body;
 
-    const task = await Task.findByIdAndUpdate(id, updates, { new: true });
+    // Validate ID format
+    if (!id.match(/^[0-9a-fA-F]{24}$/)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
+    // Don't allow updating certain fields
+    delete updates.createdBy;
+    delete updates.createdAt;
+
+    const task = await Task.findByIdAndUpdate(
+      id,
+      { ...updates, updatedAt: new Date() },
+      { new: true, runValidators: true }
+    ).populate('assignedTo createdBy', 'name email');
 
     if (!task) {
       return res.status(404).json({
@@ -88,9 +159,10 @@ const updateTask = async (req, res) => {
       message: 'Task updated successfully'
     });
   } catch (error) {
+    console.error('Error updating task:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update task'
+      message: error.message || 'Failed to update task'
     });
   }
 };
@@ -99,6 +171,15 @@ const updateTask = async (req, res) => {
 const deleteTask = async (req, res) => {
   try {
     const { id } = req.params;
+
+    // Validate ID format
+    if (!id.match(/^[0-9a-fA-F]{24}$/)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
     const task = await Task.findByIdAndDelete(id);
 
     if (!task) {
@@ -113,9 +194,10 @@ const deleteTask = async (req, res) => {
       message: 'Task deleted successfully'
     });
   } catch (error) {
+    console.error('Error deleting task:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to delete task'
+      message: error.message || 'Failed to delete task'
     });
   }
 };
@@ -126,7 +208,26 @@ const assignTask = async (req, res) => {
     const { id } = req.params;
     const { assignedTo } = req.body;
 
-    const task = await Task.findByIdAndUpdate(id, { assignedTo }, { new: true });
+    // Validate ID format
+    if (!id.match(/^[0-9a-fA-F]{24}$/)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
+    if (!assignedTo) {
+      return res.status(400).json({
+        success: false,
+        message: 'Assigned user is required'
+      });
+    }
+
+    const task = await Task.findByIdAndUpdate(
+      id,
+      { assignedTo, updatedAt: new Date() },
+      { new: true }
+    ).populate('assignedTo createdBy', 'name email');
 
     if (!task) {
       return res.status(404).json({
@@ -141,9 +242,10 @@ const assignTask = async (req, res) => {
       message: 'Task assigned successfully'
     });
   } catch (error) {
+    console.error('Error assigning task:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to assign task'
+      message: error.message || 'Failed to assign task'
     });
   }
 };
